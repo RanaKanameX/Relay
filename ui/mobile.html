@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relay</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/mobile.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h8"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M7 4v16M17 4v16M2.5 12h19"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 9 5-5 5 5"/><path d="M12 4v12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 11 5 5 5-5"/><path d="M12 16V4"/></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 9.9a.7.7 0 0 0 .04 1.31l7.2 2.75 2.75 7.2a.7.7 0 0 0 1.31.04Z"/><path d="M21.5 2.5 10.04 14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+<div class="login" id="login" hidden>
+  <div class="login-card">
+    <div class="login-brand">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.76" y="3.10" width="14.98" height="14.98" rx="2" stroke="currentColor" stroke-width="2.25"/><rect x="9.17" y="9.92" width="12.06" height="12.06" rx="1.58" fill="currentColor"/></svg>
+      <span>Relay</span>
+    </div>
+    <p class="login-tip">输入电脑上显示的 6 位配对码</p>
+    <input class="login-inp" id="loginCode" inputmode="numeric" maxlength="7" placeholder="000 000" autocomplete="one-time-code" aria-label="配对码">
+    <button class="btn primary" id="loginGo">连接</button>
+    <div class="login-err" id="loginErr"></div>
+  </div>
+</div>
+<div class="app">
+  <aside class="rail">
+    <div class="rail-brand"><svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.76" y="3.10" width="14.98" height="14.98" rx="2" stroke="currentColor" stroke-width="2.25"/><rect x="9.17" y="9.92" width="12.06" height="12.06" rx="1.58" fill="currentColor"/></svg>Relay</div>
+    <div class="rail-host">DESKTOP-RELAY</div>
+    <div class="rail-m"><span class="dot"></span>已连接 · 21 分钟</div>
+    <nav class="rail-nav" role="tablist" aria-label="视图">
+      <button class="tabbtn on" data-tab="files" role="tab"><svg class="i"><use href="#i-folder"/></svg>文件</button>
+      <button class="tabbtn" data-tab="text" role="tab"><svg class="i"><use href="#i-text"/></svg>文字</button>
+      <button class="tabbtn" data-tab="transfer" role="tab"><svg class="i"><use href="#i-swap"/></svg>传输</button>
+    </nav>
+    <div class="rail-foot">
+      <button id="themeBtnWide"><svg class="i themeIco"><use href="#i-moon"/></svg>主题</button>
+      <button id="disconnectWide"><svg class="i"><use href="#i-x"/></svg>断开连接</button>
+    </div>
+  </aside>
+
+  <div class="main" data-tab="files">
+      <div class="app-head">
+        <div class="ident">
+          <div>
+            <div class="brandline"><svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.76" y="3.10" width="14.98" height="14.98" rx="2" stroke="currentColor" stroke-width="2.25"/><rect x="9.17" y="9.92" width="12.06" height="12.06" rx="1.58" fill="currentColor"/></svg>Relay</div>
+            <div class="n">DESKTOP-RELAY</div>
+            <div class="m"><span class="dot"></span>已连接 · 21 分钟</div>
+          </div>
+        </div>
+        <div class="head-act">
+          <button class="iconbtn" id="themeBtn" aria-label="切换主题"><svg class="i themeIco"><use href="#i-moon"/></svg></button>
+          <button class="txtbtn" id="disconnect">断开</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="视图">
+        <button class="tabbtn on" data-tab="files" role="tab">文件</button>
+        <button class="tabbtn" data-tab="text" role="tab">文字</button>
+        <button class="tabbtn" data-tab="transfer" role="tab">传输</button>
+      </div>
+
+      <main class="body">
+        <!-- ===== 文件 ===== -->
+        <section class="pane on" id="p-files">
+          <div class="bar">
+            <div class="bar-t">
+              <div class="crumb">文件</div>
+              <div class="count">共享 · 4 个目录 · 8 个文件</div>
+            </div>
+            <button class="act" id="selBtn">选择</button>
+          </div>
+
+          <div id="fileGroups"></div>
+
+        </section>
+
+        <!-- ===== 文字 ===== -->
+        <section class="pane" id="p-text">
+          <div class="bar">
+            <div class="bar-t">
+              <div class="crumb">文字</div>
+            </div>
+          </div>
+          <div class="pane-pad">
+            <div class="two">
+            <div class="col">
+            <div class="card">
+              <div class="lbl">发送到 DESKTOP-RELAY</div>
+              <textarea class="ta" id="webText" placeholder="输入文字"></textarea>
+              <div class="send-row">
+                <button class="btn primary" id="webSend"><svg class="i"><use href="#i-send"/></svg>发送</button>
+              </div>
+            </div>
+            </div>
+
+            <div class="col">
+            <div class="sect-h"><span>最近</span></div>
+            <ul class="notes" id="webNotes"></ul>
+            </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 传输 ===== -->
+        <section class="pane" id="p-transfer">
+          <div class="bar">
+            <div class="bar-t">
+              <div class="crumb">传输</div>
+            </div>
+          </div>
+          <div class="pane-pad">
+            <div id="txListW"></div>
+          </div>
+        </section>
+      </main>
+
+      <div class="dock">
+            <button class="btn primary grow" id="uploadBtn"><svg class="i"><use href="#i-upload"/></svg>上传文件</button>
+            <button class="btn sq" id="newFolder" aria-label="新建文件夹"><svg class="i"><use href="#i-folder-plus"/></svg></button>
+          </div>
+
+      <div class="selbar" id="selBar">
+            <span class="n">已选 <b id="selCount">0</b> 项<span id="selSizeWrap"> · <span class="mono" id="selSize">0 MB</span></span></span>
+            <button class="btn ghost" id="selCancel">取消</button>
+            <button class="btn primary" id="selDownload"><svg class="i"><use href="#i-download"/></svg>下载</button>
+          </div>
+
+      <div class="up" id="upCard">
+        <div class="up-top">
+          <span class="nm" id="upName">IMG_2088.HEIC</span>
+          <span class="up-mode" id="upMode">分片</span>
+          <button class="iconbtn" id="upCancel" aria-label="取消上传"><svg class="i"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="up-meta"><span id="upStat">42.6 MB · 18.2 MB/s</span><span id="upLeft">剩余 4 秒</span></div>
+        <div class="bar2"><i id="upBar"></i></div>
+      </div>
+
+      <div class="drop" id="drop">
+        <div><svg class="i"><use href="#i-upload"/></svg>松开以上传</div>
+      </div>
+  </div>
+</div>
+
+<div class="pv" id="pv" tabindex="-1" role="dialog" aria-modal="true" aria-label="文件预览" aria-hidden="true">
+  <div class="pv-bar">
+    <div class="pv-id">
+      <div class="pv-name" id="pvName"></div>
+      <div class="pv-meta" id="pvMeta"></div>
+    </div>
+    <div class="pv-acts">
+      <button class="iconbtn" id="pvDl" aria-label="下载"><svg class="i"><use href="#i-download"/></svg></button>
+      <button class="iconbtn" id="pvClose" aria-label="关闭"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+  <button class="pv-nav prev" id="pvPrev" aria-label="上一个"><svg class="i"><use href="#i-chev-l"/></svg></button>
+  <button class="pv-nav next" id="pvNext" aria-label="下一个"><svg class="i"><use href="#i-chev-r"/></svg></button>
+  <div class="pv-stage" id="pvStage"></div>
+  <div class="pv-foot"><span id="pvInfo"></span><span id="pvFootRight"></span></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<script src="/assets/mobile.js"></script>
+</body>
+</html>

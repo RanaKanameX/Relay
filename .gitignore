@@ -1,0 +1,17 @@
+# 构建产物
+/target/
+*.pdb
+*.exe
+*.dll
+
+# 运行时数据（config.json 里有密钥，绝不能提交）
+/data/
+/outbox/
+/Download/
+*.log
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

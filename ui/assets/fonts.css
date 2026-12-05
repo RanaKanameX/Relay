@@ -1,0 +1,20 @@
+/* ---------- 本地自托管字体 ----------
+   Space Grotesk / Lora / JetBrains Mono / Noto Sans SC / Noto Serif SC
+   均为 SIL Open Font License 1.1，随程序内置，运行时不联网。
+   中文字体已按界面用字子集化。 */
+
+@font-face{font-family:'Space Grotesk';src:url('./fonts/space-grotesk-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('./fonts/space-grotesk-latin-500-normal.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('./fonts/space-grotesk-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('./fonts/space-grotesk-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+@font-face{font-family:'Lora';src:url('./fonts/lora-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('./fonts/lora-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
+@font-face{font-family:'JetBrains Mono';src:url('./fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+
+/* 中文字体为可变字重（wght 100–900），一个字重轴覆盖 400/500/600，
+   子集包含 GB2312 全集（6763 字）与界面全部用字，保证不缺字。 */
+@font-face{font-family:'Noto Sans SC';src:url('./fonts/noto-sans-sc.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
+@font-face{font-family:'Noto Serif SC';src:url('./fonts/noto-serif-sc-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
