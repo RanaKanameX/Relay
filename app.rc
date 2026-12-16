@@ -12,11 +12,11 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "Relay"
       VALUE "FileDescription", "Relay"
-      VALUE "FileVersion", "0.9.12"
+      VALUE "FileVersion", "0.10.1"
       VALUE "InternalName", "relay"
       VALUE "OriginalFilename", "Relay.exe"
       VALUE "ProductName", "Relay"
-      VALUE "ProductVersion", "0.9.12"
+      VALUE "ProductVersion", "0.10.1"
     END
   END
   BLOCK "VarFileInfo"

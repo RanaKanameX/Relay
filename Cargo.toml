@@ -1,6 +1,6 @@
 [package]
 name = "relay"
-version = "0.9.12"
+version = "0.10.1"
 edition = "2021"
 description = "Relay"
 license = "MIT"
@@ -32,14 +32,23 @@ parking_lot = "0.12"
 fs2 = "0.4"
 
 [target.'cfg(windows)'.dependencies]
-wry = "0.53"
-tao = "0.34"
+gpui = "0.3.0"
+gpui_platform = "0.3.0"
 tray-icon = "0.21"
+raw-window-handle = "0.6"
+ureq = { version = "3", default-features = false, features = ["json"] }
+async-channel = "2"
+unicode-segmentation = "1"
 windows = { version = "0.58", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_System_Console", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_System_Com", "Win32_Graphics_Gdi"] }
 
+# 内置字体的中文回退依赖下面的补丁：DirectWrite 只在字体所属集合中解析
+# 回退字体族，系统集合里没有随 exe 打包的 Noto Sans SC。
+[patch.crates-io]
+gpui_platform_windows = { path = "vendor/gpui_platform_windows" }
+
 [profile.release]
-opt-level = "z"
-lto = true
-codegen-units = 1
+opt-level = 2
+lto = false
+codegen-units = 16
 panic = "abort"
 strip = true

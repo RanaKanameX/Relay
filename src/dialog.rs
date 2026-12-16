@@ -54,6 +54,62 @@ pub fn pick_folder() -> Option<String> {
     None
 }
 
+/// 多选文件。取消返回空。
+#[cfg(windows)]
+pub fn pick_files() -> Vec<String> {
+    use windows::Win32::Foundation::HWND;
+    use windows::Win32::System::Com::{
+        CoCreateInstance, CoInitializeEx, CoTaskMemFree, CoUninitialize, CLSCTX_ALL,
+        COINIT_APARTMENTTHREADED,
+    };
+    use windows::Win32::UI::Shell::{
+        FileOpenDialog, IFileOpenDialog, SIGDN_FILESYSPATH, FOS_ALLOWMULTISELECT,
+        FOS_FILEMUSTEXIST, FOS_FORCEFILESYSTEM, FOS_PATHMUSTEXIST,
+    };
+
+    let mut out = Vec::new();
+    unsafe {
+        let hr = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+        let dialog: windows::core::Result<IFileOpenDialog> =
+            CoCreateInstance(&FileOpenDialog, None, CLSCTX_ALL);
+        if let Ok(d) = dialog {
+            let opts = FOS_ALLOWMULTISELECT
+                | FOS_FORCEFILESYSTEM
+                | FOS_FILEMUSTEXIST
+                | FOS_PATHMUSTEXIST;
+            let _ = d.SetOptions(opts);
+            if d.Show(HWND(std::ptr::null_mut())).is_ok() {
+                if let Ok(items) = d.GetResults() {
+                    if let Ok(n) = items.GetCount() {
+                        for i in 0..n {
+                            if let Ok(item) = items.GetItemAt(i) {
+                                if let Ok(pw) = item.GetDisplayName(SIGDN_FILESYSPATH) {
+                                    if !pw.is_null() {
+                                        let s = pw.to_string().unwrap_or_default();
+                                        CoTaskMemFree(Some(pw.0 as *const _));
+                                        if !s.is_empty() {
+                                            out.push(s);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if hr.is_ok() {
+            CoUninitialize();
+        }
+    }
+    out
+}
+
+#[cfg(not(windows))]
+pub fn pick_files() -> Vec<String> {
+    Vec::new()
+}
+
 /// 资源管理器「定位到文件」的参数。
 ///
 /// 注意：explorer.exe 不按 `CommandLineToArgvW` 的约定解析命令行，它不认识 `\"` 这种转义。

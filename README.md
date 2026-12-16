@@ -7,7 +7,7 @@
 <p align="center">局域网文件与文字传输工具</p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-0.9.12-C15F3C?style=flat-square">&nbsp;
+  <img alt="version" src="https://img.shields.io/badge/version-0.10.1-C15F3C?style=flat-square">&nbsp;
   <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows11&logoColor=white">&nbsp;
   <img alt="rust" src="https://img.shields.io/badge/rust-1.75%2B-000000?style=flat-square&logo=rust&logoColor=white">&nbsp;
   <img alt="license" src="https://img.shields.io/badge/license-MIT-3D7A52?style=flat-square">
@@ -34,11 +34,11 @@
 
 ## 快速开始
 
-1. 从 Releases 页面下载 `Relay-0.9.12-win64.zip`，解压后运行 `Relay.exe`（请勿在压缩包内直接双击）。
+1. 从 Releases 页面下载 `Relay-0.10.1-win64.zip`，解压后运行 `Relay.exe`（请勿在压缩包内直接双击）。
 2. 首次运行时 Windows 会请求防火墙权限，须勾选「专用网络」并允许，否则其他设备无法连接。
 3. 手机连接同一 Wi-Fi，扫描窗口中的二维码；或在浏览器中打开窗口显示的地址并输入配对码。
 
-> 系统要求 Windows 10 1803 及以上。窗口由 Edge WebView2 Runtime 渲染；若系统缺少该运行时，程序改用系统浏览器打开同一地址，功能不受影响。
+> 系统要求 Windows 10 1803 及以上（64 位）。窗口与界面由程序内置的 GPUI 直接绘制，不依赖 Edge WebView2 Runtime，也不调用系统浏览器。
 
 ## 使用
 
@@ -62,17 +62,15 @@ Windows 原生构建（推荐，产物为单文件 exe）：
 cargo build --release
 ```
 
-使用 MSVC 工具链时 WebView2 加载器为静态链接，`target\release\relay.exe` 可直接运行。
+产物为单文件 `target\release\relay.exe`，无需附加 DLL。
 
-Linux 交叉编译：
+Linux 交叉编译（MSVC 目标，需安装 cargo-xwin 与 LLVM）：
 
 ```bash
-rustup target add x86_64-pc-windows-gnu
-sudo apt install mingw-w64
-cargo build --release --target x86_64-pc-windows-gnu
+cargo xwin build --release --target x86_64-pc-windows-msvc
 ```
 
-产物位于 `target/x86_64-pc-windows-gnu/release/relay.exe`。GNU 工具链下加载器为动态加载，需将构建目录中 `webview2-com-sys-*/x64/WebView2Loader.dll` 复制到 exe 同级目录，否则程序无法启动。
+产物位于对应 target 目录的 `release/relay.exe`。
 
 前端资源通过 `rust-embed` 编入 exe，修改 `ui/` 下的文件后需重新编译。
 
@@ -86,10 +84,11 @@ src/
   auth.rs       密钥校验与配对码生命周期
   guard.rs      相对路径规范化与目录逃逸校验
   server.rs     路由装配、静态资源、端口监听、离线门控
-  gui.rs        无边框窗口、托盘与窗口控制
+  gui/          GPUI 界面：窗口、视图、文本输入、图标与内置字体
   dialog.rs     系统文件与文件夹对话框、资源管理器定位
   notify.rs     托盘气泡通知
   routes/       HTTP 接口：auth files upload admin text events
+vendor/         内置 gpui_platform_windows 字体回退补丁
 ui/            编入 exe 的前端资源
   index.html    桌面端界面
   mobile.html   浏览器接入端界面
@@ -103,7 +102,7 @@ tools/          字体子集化脚本
 
 ## 实现要点
 
-**架构**：`wry` 与 `tao` 实现窗口及 WebView2 宿主，`axum` 在独立 tokio 线程中监听端口。界面即普通网页，浏览器端与桌面端共用同一套接口。
+**架构**：`gpui` 实现桌面端原生窗口与界面，`axum` 在独立 tokio 线程中监听端口。浏览器端仍使用同一套 HTTP 接口与内嵌网页资源，桌面端通过本机接口读写状态。
 
 **认证**：密钥经 URL Fragment 传递（不进入服务端日志与 Referer），换取 `HttpOnly; SameSite=Lax` Cookie。配对码独立于密钥，按有效期与错误次数双重失效。
 
@@ -135,7 +134,6 @@ tools/          字体子集化脚本
 
 - **字体**：Space Grotesk、Lora、JetBrains Mono、Noto Sans SC、Noto Serif SC，均为 SIL OFL 1.1，可免费商用并嵌入分发。中文字体已子集化（GB2312 全集、界面用字与常用标点，共 6871 码位），字形轮廓未作修改；超出范围的汉字可运行 `tools/subset-fonts.py` 重新生成。
 - **图标**：Lucide 0.468，ISC 许可。
-- **Rust 依赖**：188 个 crate（含传递依赖），许可为 MIT、Apache-2.0、BSD-2/3-Clause、Zlib、Unicode-3.0、CC0 等宽松条款，无 GPL/AGPL 或非商用条款；其中 `option-ext` 为 MPL-2.0（文件级 copyleft），未修改其源码，静态链接分发符合要求。
-- **WebView2Loader.dll**：微软 WebView2 SDK 的可分发组件，非开源，按 SDK 许可原样随包分发，未作修改；WebView2 Runtime 本身不随包分发，由系统提供。
+- **Rust 依赖**：420 个 crate（含传递依赖），许可为 MIT、Apache-2.0、BSD-2/3-Clause、Zlib、Unicode-3.0、CC0 等宽松条款，无 GPL/AGPL 或非商用条款；其中 `option-ext` 为 MPL-2.0（文件级 copyleft），未修改其源码，静态链接分发符合要求；`gpui_platform_windows` 以 Apache-2.0 许可在 `vendor/` 内做字体回退微调。
 
-完整声明见 `ui/assets/fonts/NOTICE.md`；Windows 发布包内附 `LICENSES.txt`，包含 MIT 与 Apache-2.0 全文、字体与图标许可声明，以及 188 个依赖的许可分布。
+完整声明见 `ui/assets/fonts/NOTICE.md`；Windows 发布包内附 `LICENSES.txt`，包含 MIT 与 Apache-2.0 全文、字体与图标许可声明，以及 420 个依赖的许可分布。

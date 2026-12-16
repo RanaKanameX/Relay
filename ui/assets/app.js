@@ -173,7 +173,7 @@ const EN = {
   '{n} 项': v => (v.n === 1 ? '1 item' : v.n + ' items'),
   '0 项': '0 items',
   '7 天': '7 days',
-  '版本 0.9.12 · 开源许可': 'Version 0.9.12 · Open-source licenses',
+  '版本 0.10.1 · 开源许可': 'Version 0.10.1 · Open-source licenses',
   '{v}：{msg}': '{v}: {msg}',
   '记录': 'History',
   '全部': 'All',
@@ -734,7 +734,7 @@ function renderSettings() {
   const c = S.cfg;
   setText('#hostName', c.deviceName || 'RELAY');
   setText('#dataDirText', c.dataDir);
-  setText('#buildText', t('版本 {v}', { v: c.version || '0.9.12' }));
+  setText('#buildText', t('版本 {v}', { v: c.version || '0.10.1' }));
   renderAddr();
   $$('[data-dev-count]').forEach(el => {});
   $$('[data-reveal="data"]').forEach(b => b.dataset.reveal = c.dataDir);
