@@ -242,7 +242,7 @@ impl RelayApp {
                 verify: true,
                 keep_days: 7,
                 cap_gb: 20,
-                version: "0.10.1".into(),
+                version: "0.10.2".into(),
                 pair_ttl: 5,
                 pair_tries: 5,
                 idle_timeout: 30,
@@ -477,10 +477,9 @@ impl RelayApp {
                 self.load_settings(cx);
             }
             "settings" => self.load_settings(cx),
-            "key" => {
-                self.load_settings(cx);
-                self.refresh_qr();
-            }
+            // 密钥变化后由 load_settings -> apply_cfg 在拿到新配置后重建二维码；
+            // 这里不能立刻 refresh_qr，否则用的还是旧 cfg.key。
+            "key" => self.load_settings(cx),
             _ => {}
         }
     }
@@ -552,7 +551,17 @@ impl RelayApp {
 
     pub fn apply_cfg(&mut self, cfg: Cfg, cx: &mut Context<Self>) {
         let first = !self.loaded;
+        // 二维码内容由地址、端口与密钥拼成，任一变化都必须重新生成，
+        // 否则界面会继续展示已失效的旧密钥。
+        let old_key = self.cfg.key.clone();
+        let old_ip = self.cfg.lan_ip.clone();
+        let old_port = self.cfg.port;
+        let old_ok = self.cfg.lan_ok;
         self.cfg = cfg;
+        let qr_changed = self.cfg.key != old_key
+            || self.cfg.lan_ip != old_ip
+            || self.cfg.port != old_port
+            || self.cfg.lan_ok != old_ok;
         self.mode = ThemeMode::parse(&self.cfg.theme);
         self.lang = Lang::parse(&self.cfg.language);
         super::TRAY_ENABLED.store(self.cfg.tray, Ordering::Relaxed);
@@ -574,7 +583,7 @@ impl RelayApp {
                 i.set_text(&out, cx);
             }
         });
-        if first || self.grid.is_none() {
+        if first || self.grid.is_none() || qr_changed {
             self.refresh_qr();
         }
         cx.notify();
@@ -847,7 +856,10 @@ impl RelayApp {
                 .spawn(async move { api.post("/api/admin/key", json!({})) })
                 .await;
             let _ = weak.update(cx, |this, cx| match res {
-                Ok(_) => {
+                Ok(v) => {
+                    if let Some(key) = v.get("key").and_then(|x| x.as_str()) {
+                        this.cfg.key = key.to_string();
+                    }
                     this.load_pair(cx);
                     this.refresh_qr();
                     this.show_toast(this.ui_str("二维码已刷新，旧链接失效"), cx);

@@ -110,11 +110,13 @@ function keyFromHash() {
 async function authenticate() {
   const key = keyFromHash();
   if (key) {
-    history.replaceState(null, '', location.pathname + location.search);
     try {
       await api('/api/auth', { method: 'POST', body: JSON.stringify({ key }) });
+      history.replaceState(null, '', location.pathname + location.search);
       return true;
     } catch (e) {
+      // 网络瞬断时保留密钥，刷新页面即可重试；密钥确实无效或已刷新时才清除。
+      if (e.status) history.replaceState(null, '', location.pathname + location.search);
       showLogin('密钥无效或已被刷新，请在电脑上重新扫码');
       return false;
     }
@@ -604,6 +606,7 @@ async function submitCode() {
   if (raw.length !== 6) { $('#loginErr').textContent = '请输入 6 位配对码'; return; }
   try {
     await api('/api/auth/pair', { method: 'POST', body: JSON.stringify({ code: raw }) });
+    history.replaceState(null, '', location.pathname + location.search);
     $('#login').hidden = true;
     boot();
   } catch (e) {

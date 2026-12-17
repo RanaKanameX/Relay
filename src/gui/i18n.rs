@@ -167,7 +167,7 @@ fn en(zh: &str) -> Option<&'static str> {
         "暂无传输" => "No traffic yet",
         "0 项" => "0 items",
         "7 天" => "7 days",
-        "版本 0.10.1 · 开源许可" => "Version 0.10.1 · Open-source licenses",
+        "版本 0.10.2 · 开源许可" => "Version 0.10.2 · Open-source licenses",
         "{v}：{msg}" => "{v}: {msg}",
         "记录" => "History",
         "全部" => "All",

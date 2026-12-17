@@ -62,18 +62,22 @@ pub fn session_of(app: &App, sid: &str) -> Option<Session> {
     }
 }
 
-pub fn new_pair(app: &App) -> Pair {
-    let ttl = app.cfg.read().pair_ttl_secs.max(60);
-    let code: String = {
-        let mut r = rand::thread_rng();
-        let n: u32 = r.gen_range(0..1_000_000);
-        format!("{n:06}")
-    };
-    let p = Pair {
-        code,
+fn random_pair_code() -> String {
+    let n: u32 = rand::thread_rng().gen_range(0..1_000_000);
+    format!("{n:06}")
+}
+
+fn make_pair(ttl: u64) -> Pair {
+    Pair {
+        code: random_pair_code(),
         expires: Instant::now() + Duration::from_secs(ttl),
         tries: 0,
-    };
+    }
+}
+
+pub fn new_pair(app: &App) -> Pair {
+    let ttl = app.cfg.read().pair_ttl_secs.max(60);
+    let p = make_pair(ttl);
     *app.pair.write() = Some(p.clone());
     p
 }
@@ -86,6 +90,22 @@ pub fn current_pair(app: &App) -> Option<Pair> {
         }
     }
     guard.clone()
+}
+
+/// 取当前有效配对码，没有或已过期就生成一个。
+/// 检查与生成在同一把写锁内完成，避免并发请求各自生成不同的码，
+/// 导致界面刚显示的配对码被另一次请求覆盖而提前失效。
+pub fn current_or_new_pair(app: &App) -> Pair {
+    let ttl = app.cfg.read().pair_ttl_secs.max(60);
+    let mut guard = app.pair.write();
+    if let Some(p) = guard.as_ref() {
+        if p.expires > Instant::now() {
+            return p.clone();
+        }
+    }
+    let p = make_pair(ttl);
+    *guard = Some(p.clone());
+    p
 }
 
 /// 校验配对码；连续错误达到上限后作废。

@@ -119,7 +119,7 @@ pub async fn pair_info(
         }))
         .into_response());
     }
-    let p = auth::current_pair(&app).unwrap_or_else(|| auth::new_pair(&app));
+    let p = auth::current_or_new_pair(&app);
     let left = p.expires.saturating_duration_since(std::time::Instant::now()).as_secs();
     let code = p.code.clone();
     let pretty = format!("{} {}", &code[..3], &code[3..]);
@@ -152,9 +152,7 @@ pub async fn rotate_pair(
 
 /// 供测试与内部调用：确保配对码存在。
 pub fn ensure_pair(app: &Arc<App>) {
-    if auth::current_pair(app).is_none() {
-        auth::new_pair(app);
-    }
+    let _ = auth::current_or_new_pair(app);
     let _ = now();
 }
 

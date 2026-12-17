@@ -7,7 +7,7 @@
 <p align="center">局域网文件与文字传输工具</p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-0.10.1-C15F3C?style=flat-square">&nbsp;
+  <img alt="version" src="https://img.shields.io/badge/version-0.10.2-C15F3C?style=flat-square">&nbsp;
   <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows11&logoColor=white">&nbsp;
   <img alt="rust" src="https://img.shields.io/badge/rust-1.75%2B-000000?style=flat-square&logo=rust&logoColor=white">&nbsp;
   <img alt="license" src="https://img.shields.io/badge/license-MIT-3D7A52?style=flat-square">
@@ -34,7 +34,7 @@
 
 ## 快速开始
 
-1. 从 Releases 页面下载 `Relay-0.10.1-win64.zip`，解压后运行 `Relay.exe`（请勿在压缩包内直接双击）。
+1. 从 Releases 页面下载 `Relay-0.10.2-win64.zip`，解压后运行 `Relay.exe`（请勿在压缩包内直接双击）。
 2. 首次运行时 Windows 会请求防火墙权限，须勾选「专用网络」并允许，否则其他设备无法连接。
 3. 手机连接同一 Wi-Fi，扫描窗口中的二维码；或在浏览器中打开窗口显示的地址并输入配对码。
 
