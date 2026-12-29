@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 
 use gpui::prelude::*;
 use gpui::AppContext as _;
-use gpui::{px, ClipboardItem, Context, Entity, Window};
+use gpui::{px, ClipboardItem, Context, Entity, ScrollHandle, Window};
 use serde::Deserialize;
 use serde_json::{json, Value};
 
@@ -167,6 +167,7 @@ pub struct RelayApp {
     pub port: u16,
     pub api: Api,
     pub view: View,
+    pub scroll_handle: ScrollHandle,
     pub cfg: Cfg,
     pub devices: Vec<Device>,
     pub texts: Vec<TextItem>,
@@ -233,6 +234,7 @@ impl RelayApp {
             port,
             api: api.clone(),
             view: View::Connect,
+            scroll_handle: ScrollHandle::new(),
             cfg: Cfg {
                 port,
                 data_dir: String::new(),
@@ -242,7 +244,7 @@ impl RelayApp {
                 verify: true,
                 keep_days: 7,
                 cap_gb: 20,
-                version: "0.10.2".into(),
+                version: "0.10.3".into(),
                 pair_ttl: 5,
                 pair_tries: 5,
                 idle_timeout: 30,
@@ -795,6 +797,7 @@ impl RelayApp {
 
     pub fn set_view(&mut self, view: View, cx: &mut Context<Self>) {
         self.view = view;
+        self.scroll_handle.set_offset(gpui::point(px(0.), px(0.)));
         cx.notify();
     }
 

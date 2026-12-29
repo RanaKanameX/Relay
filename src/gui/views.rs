@@ -312,6 +312,7 @@ impl RelayApp {
         };
         div()
             .id("viewBody")
+            .track_scroll(&self.scroll_handle)
             .flex_1()
             .min_w(px(0.))
             .h_full()

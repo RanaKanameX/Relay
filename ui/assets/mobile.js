@@ -47,6 +47,29 @@ function toast(msg) {
 }
 const toastTimers = [0];
 
+/// 局域网页面通过 HTTP 访问时不是安全上下文，navigator.clipboard 不可用，
+/// 此时退回临时 textarea + execCommand('copy')。
+async function copyText(text) {
+  if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch (e) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;left:-9999px;opacity:0;';
+  document.body.appendChild(ta);
+  ta.focus({ preventScroll: true });
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  if (!ok) throw new Error('copy failed');
+}
+
 function fmtBytes(n) {
   if (!n) return '0 B';
   const u = ['B', 'KB', 'MB', 'GB', 'TB'];
@@ -452,7 +475,7 @@ function renderTexts() {
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const t = M.texts.find(x => x.id === b.dataset.copy);
     if (!t) return;
-    try { await navigator.clipboard.writeText(t.body); toast('已复制'); } catch (e) { toast('复制失败'); }
+    try { await copyText(t.body); toast('已复制'); } catch (e) { toast('复制失败'); }
   }));
 }
 
